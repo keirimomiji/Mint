@@ -1,4 +1,4 @@
-![Mint banner placeholder with a two-leaf mark on a pale green background](assets/banner.svg)
+![An anime character looking down in warm light and making a peace sign in cool light, framed in mint green](assets/banner.png)
 
 # Mint
 
@@ -61,6 +61,6 @@ Open an issue with a reproducible example of wasted context, duplicate work or a
 
 ## Licence
 
-Mint is released under the MIT Licence. [Licence text](LICENSE)
+Mint’s original material is released under the MIT Licence. The supplied banner artwork remains subject to its original rights. [Licence text](LICENSE)
 
 Maintained by [keirimomiji](https://github.com/keirimomiji).
