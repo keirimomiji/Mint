@@ -26,6 +26,8 @@ The live runner requires Codex support for `exec --json`, `--ephemeral`, `--igno
 
 Compare groups within each supported host and model pair. Record the host version, model identifier, skill revision, activation method and effective settings. Keep model controls fixed for the main comparison. If host-specific reasoning controls are part of a later Mint configuration, evaluate that configuration separately and report its settings.
 
+For a skill revision, keep the repository snapshot, task, tools and acceptance checks fixed. Inspect missed searches, lines returned and cached input alongside call counts. Use the source and test state at each test run to identify which reruns verified new changes.
+
 ## Tasks and trial design
 
 1. Build a task set spanning small fixes, ambiguous investigations, multi-file changes and work with MCP-connected applications. Define the acceptance criteria, regression checks and quality rubric before running the comparisons. Use a development task set and hold out the tasks used for the published comparison.

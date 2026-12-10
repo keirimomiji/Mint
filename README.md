@@ -14,9 +14,9 @@ Broad searches, full-file reads and oversized tool responses can fill an agentâ€
 
 ## Design
 
-- **Targeted retrieval.** Start with the relevant entry points, symbols and records. Ask for narrow tool results and reuse earlier findings while they are current. Widen the search when the evidence calls for it.
+- **Targeted retrieval.** Start with the command, error, symbol or record named in the task. Follow confirmed references, ask for narrow tool results and reuse current evidence. Widen the search when a decision remains unresolved.
 - **Adaptive effort.** Scale investigation and reasoning with complexity, uncertainty and the consequences of a wrong change. Use host reasoning controls where available and adapt the depth of the workflow across hosts.
-- **Focused changes and verification.** Reuse existing code, keep edits within the task, and choose checks that cover the affected behaviour. Expand verification when dependencies or regression risk warrant it. Keep the handoff concise and report what was checked.
+- **Focused changes and verification.** Group related edits with their regression tests. Run checks through the affected entry points and repeat affected checks when code, tests or inputs change. Keep the handoff concise and report what was checked.
 
 Mint Core is a portable `SKILL.md`. The optional CLI handles installation, version management, notifications and local measurement outside the skill. Core requires no runtime or account beyond a host that can load Agent Skills. [Mint Core](skills/mint/SKILL.md) Â· [Tooling](tools/README.md)
 
@@ -63,7 +63,7 @@ Mint Core applies the same retrieval and verification guidance when the host exp
 The CLI uses Node.js 22 or newer and runs on Windows, macOS and Linux. Install the package from a tagged release, then run `mint install` to detect compatible hosts. Repeat `--agent` to choose a subset. The supported identifiers are `antigravity`, `claude`, `codex` and `gemini`.
 
 ```sh
-npm install --global https://github.com/keirimomiji/Mint/releases/download/v0.1.1/keirimomiji-mint-0.1.1.tgz
+npm install --global https://github.com/keirimomiji/Mint/releases/download/v0.1.2/keirimomiji-mint-0.1.2.tgz
 mint install --agent codex --agent claude
 mint status
 ```
