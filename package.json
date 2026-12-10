@@ -1,0 +1,12 @@
+{
+  "name": "@keirimomiji/mint",
+  "version": "0.1.0",
+  "description": "Portable agent skill with optional local lifecycle and benchmark tools",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "bin": { "mint": "bin/mint.js" },
+  "files": ["bin", "tools/*.js", "skills/mint", "skills/README.md", "benchmarks/*.js", "benchmarks/README.md", "assets/mint-icon.png"],
+  "repository": "github:keirimomiji/Mint",
+  "scripts": { "test": "node --test", "release:asset": "node tools/pack-release.js" }
+}
