@@ -20,7 +20,37 @@ Broad searches, full-file reads and oversized tool responses can fill an agentâ€
 
 Mint Core is a portable `SKILL.md`. The optional CLI handles installation, version management, notifications and local measurement outside the skill. Core requires no runtime or account beyond a host that can load Agent Skills. [Mint Core](skills/mint/SKILL.md) Â· [Tooling](tools/README.md)
 
-## Install the skill without the CLI
+## Install as a plugin
+
+The host installs Mint Core and manages its updates. Use one Mint installation per host to avoid duplicate skill entries. The optional Mint CLI is distributed separately.
+
+### Claude Code
+
+```sh
+claude plugin marketplace add keirimomiji/Mint
+claude plugin install mint@keirimomiji-mint
+```
+
+Inside Claude Code, use `/plugin marketplace add keirimomiji/Mint` and `/plugin install mint@keirimomiji-mint`. Start a new session and run `/mint:mint` to invoke the bundled skill. [Claude Code plugins](https://code.claude.com/docs/en/plugins/overview)
+
+### Gemini CLI
+
+```sh
+gemini extensions install https://github.com/keirimomiji/Mint
+```
+
+Review the install prompt, then restart Gemini CLI. Use `/skills list` to confirm Mint is available and ask Gemini to use it for a task. [Gemini CLI extensions](https://geminicli.com/docs/extensions/)
+
+### Codex
+
+```sh
+codex plugin marketplace add keirimomiji/Mint
+codex plugin add mint@keirimomiji-mint
+```
+
+Start a new session and select Mint through `/skills`. The marketplace also appears in the `/plugins` browser on supported clients. [Codex plugin commands](https://learn.chatgpt.com/docs/developer-commands?surface=cli#codex-plugin)
+
+## Install the skill manually
 
 Download or clone a tagged Mint release and copy `skills/mint/` into the workspace or user skills directory for your host. Antigravity, Codex and Gemini CLI share the workspace path `.agents/skills/mint/SKILL.md`. Claude Code uses `.claude/skills/mint/SKILL.md`. The guide gives per-host paths and activation steps for Antigravity, Claude Code, Codex, Gemini CLI, OpenCode and GitHub Copilot in VS Code. [Standalone installation guide](skills/README.md)
 
@@ -33,7 +63,7 @@ Mint Core applies the same retrieval and verification guidance when the host exp
 The CLI uses Node.js 22 or newer and runs on Windows, macOS and Linux. Install the package from a tagged release, then run `mint install` to detect compatible hosts. Repeat `--agent` to choose a subset. The supported identifiers are `antigravity`, `claude`, `codex` and `gemini`.
 
 ```sh
-npm install --global https://github.com/keirimomiji/Mint/releases/download/v0.1.0/keirimomiji-mint-0.1.0.tgz
+npm install --global https://github.com/keirimomiji/Mint/releases/download/v0.1.1/keirimomiji-mint-0.1.1.tgz
 mint install --agent codex --agent claude
 mint status
 ```

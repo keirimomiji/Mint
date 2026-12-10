@@ -1,5 +1,7 @@
 # Install Mint Core
 
+Claude Code, Gemini CLI and Codex can install this skill through their native plugin or extension manager. [Plugin installation commands](../README.md#install-as-a-plugin)
+
 Mint Core is the `mint/` directory in this folder. Download a tagged release or clone the repository at the tag you want. Copy the entire directory into one of the skills locations below so the resulting file is `mint/SKILL.md`. Use the workspace path to share Mint with a project, or the user path to make it available across your projects. Restart or reload the host after copying it. [Mint releases](https://github.com/keirimomiji/Mint/releases)
 
 | Host | Workspace path | User path | Activation |

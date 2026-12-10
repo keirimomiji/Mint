@@ -1,0 +1,8 @@
+{
+  "name": "mint",
+  "version": "0.1.1",
+  "description": "A skill for focused context retrieval, adaptive investigation, and risk-based verification.",
+  "author": { "name": "keirimomiji" },
+  "repository": "https://github.com/keirimomiji/Mint",
+  "license": "MIT"
+}

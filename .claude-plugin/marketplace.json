@@ -1,0 +1,15 @@
+{
+  "name": "keirimomiji-mint",
+  "description": "Mint’s portable agent skill for Claude Code.",
+  "owner": { "name": "keirimomiji" },
+  "plugins": [
+    {
+      "name": "mint",
+      "source": {
+        "source": "archive",
+        "url": "https://github.com/keirimomiji/Mint/releases/download/v0.1.1/mint.zip",
+        "sha256": "85668eab81d727b3dde746b011333040c8a6004d0b437a8efb0d2f04aa147a9f"
+      }
+    }
+  ]
+}

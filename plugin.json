@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mint",
+  "version": "0.1.1",
+  "description": "A skill for focused context retrieval, adaptive investigation, and risk-based verification.",
+  "author": { "name": "keirimomiji" },
+  "repository": "https://github.com/keirimomiji/Mint",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Mint",
+        "shortDescription": "Focus context, investigation, and verification on the task.",
+        "category": "Developer Tools",
+        "brandColor": "#71B89C",
+        "composerIcon": "./assets/mint-icon.png",
+        "logo": "./assets/mint-icon.png"
+      }
+    }
+  }
+}

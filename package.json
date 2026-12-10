@@ -1,6 +1,6 @@
 {
   "name": "@keirimomiji/mint",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Portable agent skill with optional local lifecycle and benchmark tools",
   "license": "MIT",
   "type": "module",
