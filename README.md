@@ -95,7 +95,7 @@ Mint downloads Core data from official GitHub releases and verifies the expected
 | Token consumption | Host-reported input, output and reasoning usage per run where available, including skill and tool context in the reported input. |
 | Task success | Share of attempts that meet the acceptance criteria, with failures and timeouts included. |
 | Execution time | Wall-clock time from task submission through completion or termination. |
-| Tool calls | Counts by tool and purpose, including repeated calls and errors. |
+| Tool calls | Counts of recognised Codex tool events and exact repeats where the arguments are present in the trace. |
 | Regressions | Previously passing checks that fail after the task. |
 | Output quality | Separate blind review for correctness, completeness, clarity and maintainability in published studies. |
 
