@@ -65,7 +65,7 @@ Mint Core applies the same retrieval and verification guidance when the host exp
 The CLI uses Node.js 22 or newer and runs on Windows, macOS and Linux. Install the package from a tagged release, then run `mint install` to detect compatible hosts. Repeat `--agent` to choose a subset. The supported identifiers are `antigravity`, `claude`, `codex` and `gemini`.
 
 ```sh
-npm install --global https://github.com/keirimomiji/Mint/releases/download/v0.2.0/keirimomiji-mint-0.2.0.tgz
+npm install --global https://github.com/keirimomiji/Mint/releases/download/v0.2.1/keirimomiji-mint-0.2.1.tgz
 mint install --agent codex --agent claude
 mint status
 ```

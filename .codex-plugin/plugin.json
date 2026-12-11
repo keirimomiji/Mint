@@ -1,0 +1,6 @@
+{
+  "name": "mint",
+  "version": "0.2.1",
+  "description": "A skill for focused context retrieval, adaptive investigation, and risk-based verification.",
+  "hooks": "./hooks/codex.json"
+}
