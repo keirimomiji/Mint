@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "node \"${PLUGIN_ROOT}/hooks/chat.js\"", "commandWindows": "node \"$env:PLUGIN_ROOT/hooks/chat.js\"", "timeout": 5 }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "node \"${PLUGIN_ROOT}/hooks/chat.js\"", "commandWindows": "node \"$env:PLUGIN_ROOT/hooks/chat.js\"", "timeout": 6 }] }
+    ]
+  }
+}

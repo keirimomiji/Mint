@@ -77,12 +77,12 @@ function localSkillOverrides() {
   return `skills.config=[${flags.join(',')}]`;
 }
 
-async function liveTrial(command, workspace, prompt, model, timeout, skillOverrides) {
+async function liveTrial(command, workspace, prompt, model, effort, timeout, skillOverrides) {
   let usage;
   let errorOutput = '';
   const start = performance.now();
   const args = ['exec', '--json', '--ephemeral', '--ignore-user-config', '--skip-git-repo-check',
-    '--sandbox', 'workspace-write', '-c', 'approval_policy="never"', '-c', skillOverrides, '--cd', workspace, '--model', model, prompt];
+    '--sandbox', 'workspace-write', '-c', 'approval_policy="never"', '-c', skillOverrides, '-c', `model_reasoning_effort=${JSON.stringify(effort)}`, '--cd', workspace, '--model', model, prompt];
   const result = await runProcess(command, args, {
     cwd: workspace, timeout, stdin: 'ignore',
     stdout: (stream) => { usage = readCodexUsage(stream).catch(() => null); },
@@ -140,11 +140,12 @@ async function agentVersion(command) {
 }
 
 export async function benchmark(root, {
-  agent, model, repeats = 1, task, ponytail, timeout = 90_000, collectUsage = true, core, progress = () => {},
+  agent, model, effort = 'low', repeats = 1, task, ponytail, timeout = 90_000, collectUsage = true, core, progress = () => {},
 } = {}) {
   if (agent && agent !== 'codex') throw new Error('Live benchmark runs currently support Codex. Run mint benchmark for offline checks.');
   if (agent && !model) throw new Error('Pass --model for a reproducible Codex benchmark.');
   if (!agent && (model || ponytail)) throw new Error('--model and --ponytail require --agent codex.');
+  if (!['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max', 'ultra'].includes(effort)) throw new Error('Pass a supported reasoning effort.');
   if (!Number.isSafeInteger(repeats) || repeats < 1) throw new Error('--repeats must be a positive integer.');
   if (!Number.isSafeInteger(timeout) || timeout < 1) throw new Error('--timeout-ms must be a positive integer.');
   const selected = task ? [task] : Object.keys(tasks);
@@ -166,7 +167,7 @@ export async function benchmark(root, {
   const date = new Date().toISOString();
   const reportPath = join(artifactDir, `mint-${date.replaceAll(':', '-')}-${randomUUID()}.json`);
   const report = {
-    schema: 1, date, mode: agent ? 'codex' : 'offline', model: model ?? null, hostVersion, repeats, timeoutMs: timeout,
+    schema: 1, date, mode: agent ? 'codex' : 'offline', model: model ?? null, effort: agent ? effort : null, hostVersion, repeats, timeoutMs: timeout,
     mintVersion: mint.version, conditionDigests: Object.fromEntries(groups.filter((group) => group.skill).map((group) =>
       [group.key, createHash('sha256').update(group.skill).digest('hex')])),
     rows: [], groups: {}, pairedTokens: pairedTokens([]), complete: false,
@@ -186,7 +187,7 @@ export async function benchmark(root, {
               await writeAtomic(join(workspace, 'AGENTS.md'), `Use the workspace ${group.key} skill for this task.\n`);
             }
             progress(`${name}, ${group.key}, repeat ${repeat}`);
-            trial = await liveTrial(command, workspace, fixture.prompt, model, timeout, overrides);
+            trial = await liveTrial(command, workspace, fixture.prompt, model, effort, timeout, overrides);
           } else {
             const start = performance.now();
             const before = await checkTask(workspace, fixture);

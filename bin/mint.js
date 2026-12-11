@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import pkg from '../package.json' with { type: 'json' };
 import { benchmark } from '../benchmarks/suite.js';
+import { estimateSavings, modelRates, ponytailAvailable, routeTask, savingsMessage, tokenUsage } from '../tools/efficiency.js';
 import { readJson, withLock, writeJson } from '../tools/files.js';
 import { agentCommand, detectedHosts, HOSTS, runProcess } from '../tools/hosts.js';
 import { changeInstallation, diagnose, home, install, installed, installationIssues, preferences, readInstallation, setPreference } from '../tools/installation.js';
@@ -21,6 +22,9 @@ const help = `Mint — portable agent optimisation
   mint enable | disable                       Enable or disable installed Mint Core
   mint run HOST [-- HOST_ARGS]                 Launch an installed agent from Mint
   mint stats [--json] [--import CODEX_JSONL]    Inspect or import local usage
+  mint savings --actual FILE --baseline FILE --model MODEL [--toast]  Estimate chat savings
+  mint route --task TASK --model MODEL [--effort LEVEL] [--prefer auto|mint|ponytail]  Select a workflow
+  mint config rates MODEL [INPUT CACHED OUTPUT | off]   Manage USD rates per million tokens
   mint benchmark [--agent codex --model MODEL] Run fixtures or a live comparison
   mint doctor [--repair]                      Diagnose hosts and recover interrupted changes
   mint config [get KEY | set KEY VALUE]         Manage local preferences
@@ -175,15 +179,37 @@ async function launch(args) {
 }
 
 async function configure(args) {
-  const [operation, key, value] = args;
+  const [operation, key, ...values] = args;
   if (args.length === 0) console.log(JSON.stringify(await preferences(home), null, 2));
   else if (operation === 'get' && args.length === 2) {
     const prefs = await preferences(home);
     if (!Object.hasOwn(prefs, key)) throw new Error(`Unknown preference ${key}.`);
     console.log(prefs[key]);
   } else if (operation === 'set' && args.length === 3) {
-    console.log(`${key} = ${await setPreference(home, key, value)}`);
-  } else throw new Error('Use mint config, mint config get KEY, or mint config set KEY VALUE.');
+    console.log(`${key} = ${await setPreference(home, key, values[0])}`);
+  } else if (operation === 'rates') {
+    console.log(JSON.stringify(await modelRates(home, key, values)));
+  } else throw new Error('Use mint config, mint config get KEY, mint config set KEY VALUE, or mint config rates MODEL.');
+}
+
+async function showSavings(args) {
+  const flags = options(args, { actual: { type: 'string' }, baseline: { type: 'string' }, model: { type: 'string' }, toast: { type: 'boolean' }, json: { type: 'boolean' } });
+  if (!flags.actual || !flags.baseline || !flags.model) throw new Error('Use mint savings --actual FILE --baseline FILE --model MODEL with comparable Codex JSONL logs.');
+  const [actual, baseline, rates] = await Promise.all([
+    readCodexUsage(createReadStream(flags.actual)), readCodexUsage(createReadStream(flags.baseline)), modelRates(home, flags.model),
+  ]);
+  const usable = usage => usage?.completedTurns > 0 && usage.failedTurns === 0 ? tokenUsage(usage) : null;
+  if (actual && baseline && actual.completedTurns !== baseline.completedTurns) throw new Error('Compare logs covering the same number of completed turns.');
+  const estimate = estimateSavings(usable(actual), usable(baseline), rates);
+  const message = savingsMessage(estimate);
+  console.log(flags.json ? JSON.stringify(estimate) : message);
+  if (flags.toast) await notify(await preferences(home), 'Chat savings', message, { terminal: false });
+}
+
+async function chooseWorkflow(args) {
+  const flags = options(args, { task: { type: 'string' }, model: { type: 'string' }, effort: { type: 'string' }, prefer: { type: 'string' }, json: { type: 'boolean' } });
+  const result = await routeTask(home, { ...flags, ponytail: await ponytailAvailable() });
+  console.log(flags.json ? JSON.stringify(result) : `${result.workflow} — ${result.reason}`);
 }
 
 async function showStats(args) {
@@ -212,12 +238,12 @@ async function showStats(args) {
 
 async function runBenchmark(args) {
   const flags = options(args, {
-    agent: { type: 'string' }, model: { type: 'string' }, task: { type: 'string' },
+    agent: { type: 'string' }, model: { type: 'string' }, task: { type: 'string' }, effort: { type: 'string' },
     ponytail: { type: 'string' }, repeats: { type: 'string' }, 'timeout-ms': { type: 'string' },
   });
   const [prefs, state] = await Promise.all([preferences(home), readInstallation(home)]);
   const { report, path } = await benchmark(home, {
-    agent: flags.agent, model: flags.model, task: flags.task, ponytail: flags.ponytail,
+    agent: flags.agent, model: flags.model, effort: flags.effort, task: flags.task, ponytail: flags.ponytail,
     repeats: flags.repeats === undefined ? undefined : Number(flags.repeats),
     timeout: flags['timeout-ms'] === undefined ? undefined : Number(flags['timeout-ms']),
     core: state?.current, collectUsage: prefs.stats === 'on', progress: (trial) => console.error(`Mint benchmark: ${trial}`),
@@ -273,6 +299,8 @@ async function main([command = 'help', ...args]) {
     }
     case 'run': return launch(args);
     case 'stats': return showStats(args);
+    case 'savings': return showSavings(args);
+    case 'route': return chooseWorkflow(args);
     case 'benchmark': return runBenchmark(args);
     case 'doctor': {
       const { repair } = options(args, { repair: { type: 'boolean' } });
