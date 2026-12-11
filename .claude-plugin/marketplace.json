@@ -7,8 +7,8 @@
       "name": "mint",
       "source": {
         "source": "archive",
-        "url": "https://github.com/keirimomiji/Mint/releases/download/v0.2.1/mint.zip",
-        "sha256": "6df28b1c7a1545301aa97b1739b68ef250b491aa9c129342446dc7bd243db064"
+        "url": "https://github.com/keirimomiji/Mint/releases/download/v0.2.2/mint.zip",
+        "sha256": "b4578a83a2b61b55ba42a714c02be8c3d1170e2b21b10267082d40435eaabf33"
       }
     }
   ]

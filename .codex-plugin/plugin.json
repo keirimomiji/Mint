@@ -1,6 +1,18 @@
 {
   "name": "mint",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "A skill for focused context retrieval, adaptive investigation, and risk-based verification.",
-  "hooks": "./hooks/codex.json"
+  "author": { "name": "keirimomiji" },
+  "repository": "https://github.com/keirimomiji/Mint",
+  "license": "MIT",
+  "skills": "./skills",
+  "hooks": "./hooks/codex.json",
+  "interface": {
+    "displayName": "Mint",
+    "shortDescription": "Focus context, investigation, and verification on the task.",
+    "category": "Developer Tools",
+    "brandColor": "#71B89C",
+    "composerIcon": "./assets/mint-icon.png",
+    "logo": "./assets/mint-icon.png"
+  }
 }
